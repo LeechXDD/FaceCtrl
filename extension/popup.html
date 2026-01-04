@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FaceCtrl</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <header>
+      <div class="header-left">
+        <h1>FaceCtrl</h1>
+        <div class="header-toggle">
+          <label class="toggle-switch">
+            <input type="checkbox" id="detection-toggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div id="connection-status" class="status-badge disconnected">
+        <span class="status-dot"></span>
+        <span class="status-text">未连接</span>
+      </div>
+    </header>
+
+    <!-- 实时状态区 -->
+    <section class="status-section">
+      <div class="status-display">
+        <div class="state-indicator" id="state-indicator">
+          <span class="state-label" id="state-label">等待检测</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 快速开关区 -->
+    <section class="controls-section">
+      <h3>快速设置</h3>
+      <div class="control-group">
+        <label>
+          <span>距离监控</span>
+          <div class="toggle-switch">
+            <input type="checkbox" id="distance-check-toggle">
+            <span class="slider"></span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- 灵敏度调整区 -->
+    <section class="sensitivity-section">
+      <h3>灵敏度调整</h3>
+      <div class="slider-group">
+        <label>左右摇头</label>
+        <div class="slider-wrapper">
+          <span class="slider-label left">灵敏</span>
+          <input type="range" id="yaw-threshold" min="2" max="8" step="0.5" value="5.0">
+          <span class="slider-label right">迟钝</span>
+        </div>
+      </div>
+      <div class="slider-group">
+        <label>上下点头</label>
+        <div class="slider-wrapper">
+          <span class="slider-label left">灵敏</span>
+          <input type="range" id="pitch-threshold" min="2" max="8" step="0.5" value="5.0">
+          <span class="slider-label right">迟钝</span>
+        </div>
+      </div>
+      <div class="slider-group">
+        <label>距离检测</label>
+        <div class="slider-wrapper">
+          <span class="slider-label left">灵敏</span>
+          <input type="range" id="distance-threshold" min="0.10" max="0.30" step="0.02" value="0.20">
+          <span class="slider-label right">迟钝</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 快捷操作 -->
+    <section class="actions-section">
+      <button id="calibrate-btn" class="action-btn">
+        <span>🎯</span>
+        <span>重新校准</span>
+      </button>
+    </section>
+
+    <!-- 底部信息 -->
+    <footer>
+      <div class="hint">
+        💡 如果状态不准确，请点击"重新校准"
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
